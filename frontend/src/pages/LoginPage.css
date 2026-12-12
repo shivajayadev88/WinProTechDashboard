@@ -1,0 +1,324 @@
+/* ============================================================
+   LoginPage — Mobile-first responsive styles
+   Breakpoints: 360 | 390 | 768 | 1024 | 1440
+   ============================================================ */
+
+/* ── Page wrapper ──────────────────────────────────────────── */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #eef2f7 0%, #dce6f2 100%);
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* ── Card ──────────────────────────────────────────────────── */
+.login-card {
+  display: flex;
+  width: 100%;
+  max-width: 880px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  min-height: 520px;
+}
+
+/* ── Left illustration panel ───────────────────────────────── */
+.login-panel__illustration {
+  display: none; /* hidden on mobile */
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 32px 32px;
+  background: linear-gradient(160deg, #dce8f5 0%, #c8d9ed 100%);
+  width: 45%;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Logo inside illustration panel ───────────────────────── */
+.illustration-logo {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0 4px;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.illustration-logo__svg {
+  width: 200px;
+  height: auto;
+}
+
+.illustration-blob {
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+}
+
+.illustration-figure {
+  width: 100%;
+  max-width: 240px;
+  margin-top: 20px;
+  flex: 1;
+}
+
+.illustration-text {
+  width: 100%;
+  padding-top: 16px;
+}
+
+.illustration-text__heading {
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: #2d4a7a;
+  margin: 0 0 8px;
+  letter-spacing: 0.04em;
+}
+
+.illustration-text__body {
+  font-size: 0.875rem;
+  color: #4a6fa5;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Right form panel ──────────────────────────────────────── */
+.login-panel__form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px 28px;
+  box-sizing: border-box;
+}
+
+/* ── Mobile logo (shown only on small screens) ─────────────── */
+.login-panel__logo-mobile {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+/* ── Logo ──────────────────────────────────────────────────── */
+.login-logo {
+  display: flex;
+  align-items: center;
+  user-select: none;
+}
+
+/* Real company logo image */
+.login-logo__icon {
+  width: 220px;
+  height: auto;
+  flex-shrink: 0;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* Logo in the left illustration panel */
+.illustration-logo__svg {
+  width: 200px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+
+/* ── Form header ───────────────────────────────────────────── */
+.login-form-header {
+  margin-bottom: 28px;
+}
+
+.login-form-header__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0 0 6px;
+  line-height: 1.2;
+}
+
+.login-form-header__subtitle {
+  font-size: 0.875rem;
+  color: #718096;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Form ──────────────────────────────────────────────────── */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.login-form__utility-link {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -12px;
+}
+
+.auth-link {
+  color: #2d4a7a;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-link:hover {
+  color: #e8621a;
+  text-decoration: underline;
+}
+
+.reset-password__result {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.reset-password__back {
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Password toggle button ────────────────────────────────── */
+.password-toggle {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: #718096;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: color 0.2s, background 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.password-toggle:hover:not(:disabled) {
+  color: #e8621a;
+  background: rgba(232, 98, 26, 0.08);
+}
+
+.password-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Footer ────────────────────────────────────────────────── */
+.login-panel__footer {
+  font-size: 0.75rem;
+  color: #a0aec0;
+  text-align: center;
+  margin: 28px 0 0;
+}
+
+/* ── Page-level full-screen loader ────────────────────────── */
+.page-loader {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #eef2f7 0%, #dce6f2 100%);
+}
+
+/* ============================================================
+   Responsive — 768px and up (tablets)
+   ============================================================ */
+@media (min-width: 768px) {
+  .login-panel__illustration {
+    display: flex;
+  }
+
+  .login-panel__logo-mobile {
+    display: none;
+  }
+
+  .login-panel__form {
+    padding: 48px 44px;
+  }
+
+  .login-form-header__title {
+    font-size: 2rem;
+  }
+}
+
+/* ============================================================
+   Responsive — 1024px and up (laptops)
+   ============================================================ */
+@media (min-width: 1024px) {
+  .login-card {
+    max-width: 960px;
+  }
+
+  .login-panel__form {
+    padding: 56px 52px;
+  }
+}
+
+/* ============================================================
+   Responsive — 1440px and up (large desktops)
+   ============================================================ */
+@media (min-width: 1440px) {
+  .login-card {
+    max-width: 1020px;
+  }
+}
+
+/* ============================================================
+   Responsive — very small phones (360px)
+   ============================================================ */
+@media (max-width: 400px) {
+  .login-page {
+    padding: 0;
+    align-items: flex-start;
+  }
+
+  .login-card {
+    border-radius: 0;
+    min-height: 100vh;
+    box-shadow: none;
+  }
+
+  .login-panel__form {
+    padding: 28px 20px;
+  }
+}
+
+/* ============================================================
+   Landscape on small phones
+   ============================================================ */
+@media (max-height: 500px) and (max-width: 900px) {
+  .login-page {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .login-panel__form {
+    padding: 24px 28px;
+  }
+
+  .login-form-header {
+    margin-bottom: 16px;
+  }
+
+  .login-form {
+    gap: 14px;
+  }
+}

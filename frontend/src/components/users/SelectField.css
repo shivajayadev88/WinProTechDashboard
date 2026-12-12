@@ -1,0 +1,71 @@
+.select-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.select-field__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #4a5568;
+}
+
+.select-field__required { color: #e8621a; }
+
+.select-field__wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.select-field__select {
+  width: 100%;
+  padding: 11px 40px 11px 14px;
+  font-size: 0.9375rem;
+  color: #2d3748;
+  background: #f7f8fc;
+  border: 1.5px solid #dde1ea;
+  border-radius: 8px;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  box-sizing: border-box;
+}
+
+.select-field__select:focus {
+  border-color: #e8621a;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(232, 98, 26, 0.12);
+}
+
+.select-field__select:disabled {
+  background: #edf0f5;
+  color: #9aa5b4;
+  cursor: not-allowed;
+}
+
+.select-field__arrow {
+  position: absolute;
+  right: 14px;
+  pointer-events: none;
+  color: #718096;
+  font-size: 0.75rem;
+}
+
+.select-field--error .select-field__select {
+  border-color: #e53e3e;
+  background: #fff5f5;
+}
+
+.select-field--error .select-field__select:focus {
+  box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.12);
+}
+
+.select-field__error {
+  font-size: 0.8125rem;
+  color: #e53e3e;
+  margin: 0;
+}

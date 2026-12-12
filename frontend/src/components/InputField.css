@@ -1,0 +1,91 @@
+.input-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.input-field__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #4a5568;
+  user-select: none;
+}
+
+.input-field__required {
+  color: #e8621a;
+}
+
+.input-field__wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-field__input {
+  width: 100%;
+  padding: 11px 16px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #2d3748;
+  background: #f7f8fc;
+  border: 1.5px solid #dde1ea;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+}
+
+.input-field__input::placeholder {
+  color: #a0aab8;
+}
+
+.input-field__input:focus {
+  border-color: #e8621a;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(232, 98, 26, 0.12);
+}
+
+.input-field__input:disabled {
+  background: #edf0f5;
+  color: #9aa5b4;
+  cursor: not-allowed;
+}
+
+/* Suffix slot padding — leave room for icon */
+.input-field__wrapper .input-field__input:not(:last-child) {
+  padding-right: 46px;
+}
+
+.input-field__suffix {
+  position: absolute;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Error state */
+.input-field--error .input-field__input {
+  border-color: #e53e3e;
+  background: #fff5f5;
+}
+
+.input-field--error .input-field__input:focus {
+  box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.12);
+}
+
+.input-field__error {
+  font-size: 0.8125rem;
+  color: #e53e3e;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.input-field__error::before {
+  content: '⚠';
+  font-size: 0.75rem;
+}

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 130" overflow="visible" role="img" aria-label="Winprotech Logo">
+  <title>Winprotech</title>
+
+  <!-- ══════════════════════════════════════════════════════
+       PINWHEEL MARK — centre (63,65), outer radius ≈58
+  ═══════════════════════════════════════════════════════ -->
+
+  <!-- Blade 1: top-right large crescent -->
+  <path d="M63,8 C93,8 116,28 121,57 C108,44 91,38 69,40 C50,40 36,52 30,67 C23,49 31,8 63,8Z" fill="#d4601a"/>
+
+  <!-- Blade 2: bottom-right crescent -->
+  <path d="M121,57 C133,81 125,108 107,122 C108,104 99,89 86,82 C73,74 57,75 46,82 C49,63 79,37 121,57Z" fill="#d4601a"/>
+
+  <!-- Blade 3: left crescent (closes the pinwheel) -->
+  <path d="M107,122 C88,139 61,143 40,130 C56,122 66,107 66,92 C66,77 56,65 43,60 C27,68 24,98 40,130 C21,117 17,87 32,63 C38,49 51,39 69,38 C91,36 108,43 121,56 C125,108 88,139 107,122Z" fill="#d4601a"/>
+
+  <!-- White ring cutout -->
+  <circle cx="63" cy="65" r="28" fill="#ffffff"/>
+  <!-- Dark centre badge -->
+  <circle cx="63" cy="65" r="21" fill="#1c1005"/>
+
+  <!-- WT text in badge — centred -->
+  <text x="63" y="73"
+        text-anchor="middle"
+        dominant-baseline="auto"
+        font-family="'Arial Black', 'Arial Bold', Arial, sans-serif"
+        font-size="18"
+        font-weight="900"
+        fill="#ffffff"
+        letter-spacing="-1">WT</text>
+
+  <!-- ══════════════════════════════════════════════════════
+       WORDMARK — "Winprotech" rendered as inline SVG text
+       Using a Google Fonts embed so it looks like the real logo.
+       Fallback: Georgia italic bold.
+  ═══════════════════════════════════════════════════════ -->
+
+  <!-- Outer glyph shadow removed; clean orange text only -->
+  <text x="137" y="95"
+        font-family="Georgia, 'Times New Roman', 'Palatino Linotype', Palatino, serif"
+        font-size="66"
+        font-weight="700"
+        font-style="italic"
+        fill="#c9521a"
+        letter-spacing="0">Winprotech</text>
+
+  <!-- ™ mark — superscript position, top-right of wordmark -->
+  <text x="488" y="36"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="16"
+        font-weight="400"
+        fill="#555555">™</text>
+
+</svg>

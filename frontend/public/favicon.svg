@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Orange pinwheel blades -->
+  <path d="M50,8 C68,8 80,20 83,36 C75,28 64,24 50,26 C39,26 31,32 27,41 C24,30 30,8 50,8 Z" fill="#e8621a"/>
+  <path d="M83,36 C90,50 86,68 74,78 C74,66 69,56 61,51 C53,46 43,46 36,51 C39,38 57,22 83,36 Z" fill="#e8621a"/>
+  <path d="M74,78 C62,90 43,92 30,83 C40,77 46,67 46,57 C46,47 40,39 30,35 C20,41 17,63 30,83 C18,73 15,53 27,41 C31,32 39,26 50,26 C64,24 75,28 83,36 C86,68 62,90 74,78 Z" fill="#e8621a"/>
+  <!-- White bite circle -->
+  <circle cx="50" cy="50" r="18" fill="#ffffff"/>
+  <!-- Dark badge -->
+  <circle cx="50" cy="50" r="14" fill="#1a1208"/>
+  <!-- WT text -->
+  <text x="43" y="56" font-family="Arial Black,sans-serif" font-size="13" font-weight="900" fill="white">W</text>
+  <text x="52" y="56" font-family="Arial Black,sans-serif" font-size="13" font-weight="900" fill="white">T</text>
+</svg>

@@ -1,0 +1,14 @@
+# Local dependency caches and generated build output
+.m2-workspace/
+**/node_modules/
+**/target/
+**/dist/
+**/.vite/
+
+# Compiled and local diagnostic files
+*.class
+*.log
+
+# Local Maven workspace settings and shell artifact
+account-backend/.mvn-workspace-settings.xml
+account-backend/[[]Help

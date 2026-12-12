@@ -1,0 +1,345 @@
+/* ============================================================
+   ViewUsersPage — full-page user table with search + filters
+   ============================================================ */
+
+.vu-page {
+  padding: 28px 28px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .vu-page { padding: 20px 16px 40px; }
+}
+
+/* ── Page header ─────────────────────────────────────────────── */
+.vu-page__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.vu-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: #718096;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 8px;
+  transition: color 0.18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.vu-page__back:hover { color: #e8621a; }
+
+.vu-page__title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1a202c;
+  margin: 0 0 4px;
+}
+
+.vu-page__subtitle {
+  font-size: 0.875rem;
+  color: #718096;
+  margin: 0;
+}
+
+/* ── Filters ─────────────────────────────────────────────────── */
+.vu-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.vu-search {
+  position: relative;
+}
+
+.vu-search__icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #a0aec0;
+  pointer-events: none;
+  display: flex;
+}
+
+.vu-search__input {
+  width: 100%;
+  padding: 9px 14px 9px 38px;
+  border: 1.5px solid #dde1ea;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: #1a202c;
+  background: #f7f8fc;
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.vu-search__input:focus {
+  border-color: #e8621a;
+  box-shadow: 0 0 0 3px rgba(232,98,26,0.1);
+  background: #fff;
+}
+
+.vu-filters__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vu-status-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.vu-status-pill {
+  background: none;
+  border: 1.5px solid #dde1ea;
+  color: #718096;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.18s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vu-status-pill:hover {
+  border-color: #e8621a;
+  color: #e8621a;
+}
+
+.vu-status-pill--active {
+  background: #e8621a;
+  border-color: #e8621a;
+  color: #fff;
+}
+
+.vu-filter-select {
+  padding: 6px 10px;
+  border: 1.5px solid #dde1ea;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  color: #4a5568;
+  background: #f7f8fc;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.18s;
+}
+
+.vu-filter-select:focus {
+  border-color: #e8621a;
+}
+
+.vu-clear-btn {
+  background: none;
+  border: 1.5px solid #dde1ea;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  color: #718096;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.vu-clear-btn:hover { border-color: #e53e3e; color: #e53e3e; }
+
+/* ── Loader / empty ──────────────────────────────────────────── */
+.vu-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 60px 20px;
+  color: #718096;
+  font-size: 0.9375rem;
+}
+
+.vu-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 60px 20px;
+  color: #a0aec0;
+  font-size: 0.9375rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+/* ── Table ───────────────────────────────────────────────────── */
+.vu-table-wrap {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: auto;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.vu-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  min-width: 900px;
+}
+
+.vu-table thead tr {
+  background: #f7f9fc;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.vu-table th {
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #4a5568;
+  white-space: nowrap;
+}
+
+.vu-table tbody tr {
+  border-bottom: 1px solid #f0f4fa;
+  transition: background 0.14s;
+}
+
+.vu-table tbody tr:hover {
+  background: #fafbfd;
+}
+
+.vu-table td {
+  padding: 12px 14px;
+  color: #2d3748;
+  vertical-align: middle;
+}
+
+.vu-table__id {
+  color: #a0aec0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  width: 44px;
+}
+
+.vu-table__user-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vu-table__avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e8621a, #cf5515);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.vu-table__username {
+  font-weight: 600;
+  color: #1a202c;
+}
+
+.vu-table__email {
+  color: #4a5568;
+  font-size: 0.8125rem;
+}
+
+.vu-table__date {
+  white-space: nowrap;
+  color: #718096;
+  font-size: 0.8125rem;
+}
+
+.vu-role-badge {
+  display: inline-block;
+  background: rgba(232,98,26,0.1);
+  color: #e8621a;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+/* ── Action buttons ──────────────────────────────────────────── */
+.vu-table__actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.vu-action {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1.5px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.16s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vu-action--edit   { background: #ebf8ff; border-color: #bee3f8; color: #2b6cb0; }
+.vu-action--status { background: #f0fff4; border-color: #c6f6d5; color: #276749; }
+.vu-action--delete { background: #fff5f5; border-color: #fed7d7; color: #c53030; }
+
+.vu-action--edit:hover   { background: #2b6cb0; color: #fff; }
+.vu-action--status:hover { background: #276749; color: #fff; }
+.vu-action--delete:hover { background: #c53030; color: #fff; }
+
+/* ── Delete confirm dialog ───────────────────────────────────── */
+.vu-confirm {
+  background: #fff;
+  border-radius: 14px;
+  padding: 28px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+}
+
+.vu-confirm__title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0 0 10px;
+}
+
+.vu-confirm__body {
+  font-size: 0.9375rem;
+  color: #4a5568;
+  line-height: 1.5;
+  margin: 0 0 24px;
+}
+
+.vu-confirm__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}

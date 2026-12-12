@@ -1,0 +1,311 @@
+/* ============================================================
+   CreateUserPage — inline form (no modal)
+   ============================================================ */
+
+.cu-page {
+  padding: 28px 28px 48px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .cu-page { padding: 20px 16px 40px; }
+}
+
+/* ── Page header ─────────────────────────────────────────────── */
+.cu-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: #718096;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 14px;
+  transition: color 0.18s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cu-page__back:hover { color: #e8621a; }
+
+.cu-page__title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1a202c;
+  margin: 0 0 6px;
+}
+
+.cu-page__subtitle {
+  font-size: 0.875rem;
+  color: #718096;
+  margin: 0 0 24px;
+}
+
+/* ── Card ────────────────────────────────────────────────────── */
+.cu-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .cu-card { padding: 20px 16px; }
+}
+
+/* ── Form grid ───────────────────────────────────────────────── */
+.cu-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 24px;
+}
+
+.cu-company-row-control {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cu-company-row-control > .select-field,
+.cu-company-row-control > .ms-field { flex: 1; min-width: 0; }
+
+.cu-row-action {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border: 1.5px solid #dde1ea;
+  border-radius: 8px;
+  background: #f7f8fc;
+  color: #4a5568;
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.cu-row-action:hover:not(:disabled) { border-color: #e8621a; color: #e8621a; background: #fff; }
+.cu-row-action:disabled { opacity: 0.55; cursor: not-allowed; }
+
+@media (max-width: 600px) {
+  .cu-form-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Actions ─────────────────────────────────────────────────── */
+.cu-form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding-top: 8px;
+  border-top: 1px solid #f0f4fa;
+  margin-top: 4px;
+}
+
+@media (max-width: 420px) {
+  .cu-form-actions { flex-direction: column-reverse; }
+}
+
+/* ── Password toggle ─────────────────────────────────────────── */
+.cu-pass-toggle {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: #718096;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: color 0.18s;
+}
+
+.cu-pass-toggle:hover { color: #e8621a; }
+
+/* ── Multi-select checkbox dropdown (Trading Company) ────────── */
+/* Matches existing SelectField design tokens exactly.           */
+
+.ms-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.ms-field--disabled .ms-field__trigger {
+  background: #edf0f5;
+  color: #9aa5b4;
+  cursor: not-allowed;
+  border-color: #dde1ea;
+}
+
+/* Trigger button — mirrors .select-field__select */
+.ms-field__wrapper {
+  position: relative;
+}
+
+.ms-field__trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  /* Fixed height matches every other field in the form */
+  height: 44px;
+  padding: 0 40px 0 14px;
+  font-size: 0.9375rem;
+  color: #a0aab8;          /* placeholder colour by default */
+  background: #f7f8fc;
+  border: 1.5px solid #dde1ea;
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  font-family: inherit;
+  /* Prevent any wrapping / growth */
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ms-field__trigger--has-value {
+  color: #2d3748;          /* real value colour */
+}
+
+.ms-field__trigger:focus,
+.ms-field__trigger:focus-visible {
+  border-color: #e8621a;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(232, 98, 26, 0.12);
+  outline: none;
+}
+
+.ms-field__trigger:disabled {
+  pointer-events: none;
+}
+
+.ms-field--error .ms-field__trigger {
+  border-color: #e53e3e;
+  background: #fff5f5;
+}
+
+.ms-field__trigger-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.ms-field__trigger-badges {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ms-field__badge {
+  background: #e8621a;
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  line-height: 1;
+}
+
+.ms-field__chevron {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #718096;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.ms-field__chevron--open {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* Dropdown panel */
+.ms-field__dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1.5px solid #dde1ea;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 400;
+  max-height: 240px;
+  overflow-y: auto;
+  animation: msDropIn 0.15s ease;
+}
+
+@keyframes msDropIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Each option row */
+.ms-field__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 0.14s;
+  user-select: none;
+}
+
+.ms-field__option:hover {
+  background: #f7f8fc;
+}
+
+.ms-field__option--all {
+  border-bottom: 1px solid #f0f4fa;
+  font-weight: 600;
+}
+
+/* Native checkbox — styled to match brand accent */
+.ms-field__checkbox {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  accent-color: #e8621a;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.ms-field__option-label {
+  font-size: 0.875rem;
+  color: #2d3748;
+  line-height: 1.4;
+}
+
+.ms-field__option-label--all {
+  color: #1a202c;
+}
+
+.ms-field__empty {
+  padding: 14px;
+  font-size: 0.875rem;
+  color: #a0aec0;
+  margin: 0;
+  text-align: center;
+}

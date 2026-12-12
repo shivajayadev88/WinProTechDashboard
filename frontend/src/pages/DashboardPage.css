@@ -1,0 +1,352 @@
+/* ============================================================
+   DashboardPage — Main content area styles
+   Sidebar/topbar handled by AppLayout.css
+   ============================================================ */
+
+/* ── Page wrapper ────────────────────────────────────────────── */
+.dash-page {
+  padding: 28px 28px 40px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .dash-page { padding: 20px 16px 32px; }
+}
+
+/* ── Page header ─────────────────────────────────────────────── */
+.dash-page__header {
+  margin-bottom: 24px;
+}
+
+.dash-page__title {
+  font-size: 1.625rem;
+  font-weight: 800;
+  color: #1a202c;
+  margin: 0 0 6px;
+  line-height: 1.25;
+}
+
+.dash-page__subtitle {
+  font-size: 0.9375rem;
+  color: #718096;
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .dash-page__title { font-size: 1.25rem; }
+}
+
+/* ── Workflow banner ─────────────────────────────────────────── */
+.wf-banner {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  overflow-x: auto;
+}
+
+.wf-banner__doc {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  min-width: 140px;
+}
+
+.wf-banner__doc-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0 0 3px;
+}
+
+.wf-banner__doc-sub {
+  font-size: 0.6875rem;
+  color: #718096;
+  margin: 0;
+  line-height: 1.4;
+  max-width: 110px;
+}
+
+.wf-steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.wf-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 72px;
+}
+
+.wf-step__circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wf-step__num {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.wf-step__label {
+  font-size: 0.6875rem;
+  color: #4a5568;
+  text-align: center;
+  line-height: 1.35;
+  margin: 0;
+  white-space: pre-line;
+}
+
+.wf-arrow {
+  color: #a0aec0;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* ── Module cards grid ───────────────────────────────────────── */
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+@media (max-width: 1200px) {
+  .dash-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .dash-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 540px) {
+  .dash-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Module card ─────────────────────────────────────────────── */
+.module-card {
+  background: #ffffff;
+  border: 1px solid #e8edf5;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.module-card:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  border-color: #d0d8e8;
+}
+
+.module-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.module-card__num {
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.module-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.module-card__title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.module-card__desc {
+  font-size: 0.8125rem;
+  color: #718096;
+  line-height: 1.55;
+  margin: 0;
+  flex: 1;
+}
+
+/* ── Card detail areas ───────────────────────────────────────── */
+.card-detail {
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #f7f9fc;
+  border: 1px solid #e8edf5;
+}
+
+.card-detail--steps {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.card-detail__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.card-detail__list li {
+  font-size: 0.75rem;
+  color: #4a5568;
+  line-height: 1.4;
+}
+
+/* Check items (supplier validation) */
+.card-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: #4a5568;
+  line-height: 1.4;
+  padding: 3px 0;
+}
+
+.card-check__icon {
+  font-size: 0.75rem;
+  font-weight: 700;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.card-check--ok .card-check__icon  { background: #c6f6d5; color: #276749; }
+.card-check--no .card-check__icon  { background: #fed7d7; color: #c53030; }
+
+/* Flow steps */
+.card-detail--flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.card-flow__step {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.card-flow__arrow {
+  font-size: 0.75rem;
+  color: #a0aec0;
+  font-weight: 600;
+}
+
+.card-flow__arrow--indent {
+  margin-left: 4px;
+}
+
+.card-flow__br {
+  width: 100%;
+  height: 0;
+}
+
+/* Bullets */
+.card-detail--bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card-detail__bullets {
+  list-style: disc;
+  padding-left: 16px;
+  margin: 0;
+}
+
+.card-detail__bullets li {
+  font-size: 0.75rem;
+  color: #4a5568;
+  line-height: 1.4;
+}
+
+/* Action chip */
+.card-action-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ── Card link / CTA ─────────────────────────────────────────── */
+.module-card__link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 0 0;
+  border-top: 1px solid #f0f4fa;
+  margin-top: auto;
+  text-align: left;
+  width: 100%;
+  transition: opacity 0.18s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.module-card__link:hover {
+  opacity: 0.75;
+}
+
+.module-card__link-arrow {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  opacity: 0.7;
+}
